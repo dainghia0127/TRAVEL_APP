@@ -21,7 +21,7 @@
 
 ## 2. Giai Đoạn Hiện Tại & Trạng Thái Tổng Thể
 - **Giai đoạn hiện tại**: **GIAI ĐOẠN 15 — TẮT LỊCH SCHEDULE VÀ DỌN SẠCH WORKFLOW RUNS CŨ TRÊN GITHUB ACTIONS**.
-- **Trạng thái tổng thể**: `[~]` **Đang cập nhật `.github/workflows/auto_sync_destinations.yml`, đẩy lên GitHub và kiểm chứng xóa các run cũ.**
+- **Trạng thái tổng thể**: `[x]` **Đã tắt lịch `schedule` và kiểm chứng xóa sạch 81 run cũ của `Auto Enrich Trekking Destinations` trên GitHub Actions.**
 
 ---
 
@@ -289,20 +289,21 @@
 
 ### Giai Đoạn 15: Tắt Lịch Schedule & Dọn Sạch Workflow Runs Cũ Trên GitHub Actions (Phase 15)
 - [x] Task 15.1: Tắt khối `schedule` (`0 17 * * *`, `0 0 * * *`) trong `.github/workflows/auto_sync_destinations.yml`, giữ `workflow_dispatch` và giới hạn `push` theo path của chính file workflow.
-- [~] Task 15.2: Thêm quyền `actions: write` và bước `Cleanup Previous Workflow Runs` (`gh run delete` với `--limit 500`), đẩy lên `main` và kiểm chứng thực tế trên GitHub Actions API.
+- [x] Task 15.2: Thêm quyền `actions: write` và bước `Cleanup Previous Workflow Runs` (`gh run delete` với `--limit 500`), đẩy lên `main` và kiểm chứng thực tế trên GitHub Actions API (`49968812725` thành công, xóa sạch 81 run cũ).
 
 ---
 
 ## 4. Công Việc Đang Thực Hiện
-- **Đang làm**: Push `.github/workflows/auto_sync_destinations.yml` lên `origin main` và kiểm chứng toàn bộ 81 run cũ của `Auto Enrich Trekking Destinations` được dọn sạch.
+- Đã hoàn tất Giai đoạn 15 và kiểm chứng thực tế trên GitHub Actions API; không còn tác vụ dang dở.
 
 ---
 
 ## 5. Kết Quả Kiểm Thử Thực Tế
-- **`flutter analyze`**: **`No issues found!`** (0 lỗi, 0 cảnh báo - 100% clean).
-- **`flutter test`**: **`All tests passed!`** (33/33 unit & widget test pass 100%).
-- **`flutter build web`**: Tối ưu hóa `-O4 --no-source-maps`.
-- **`flutter build web`**: Sẵn sàng biên dịch khi deploy GitHub Pages.
+- **GitHub Actions API (`dainghia0127/TRAVEL_APP`)**:
+  - Run `49968812725` (`Auto Enrich Trekking Destinations` #83) hoàn tất `success` (tất cả step `success`), dọn sạch 81 run cũ (`#2`..`#82`).
+  - Lịch `schedule` đã tắt hoàn toàn trong `.github/workflows/auto_sync_destinations.yml`.
+- **`flutter analyze`**: **`No issues found!`** (0 lỗi, 0 cảnh báo - 100% clean, lần chạy trước đó tại Giai đoạn 14; Giai đoạn 15 không sửa code Flutter).
+- **`flutter test`**: **`All tests passed!`** (33/33 unit & widget test pass 100%, lần chạy trước đó tại Giai đoạn 14).
 
 ---
 
