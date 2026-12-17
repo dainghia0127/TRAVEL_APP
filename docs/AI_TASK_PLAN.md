@@ -20,8 +20,8 @@
 ---
 
 ## 2. Giai Đoạn Hiện Tại & Trạng Thái Tổng Thể
-- **Giai đoạn hiện tại**: **GIAI ĐOẠN 14 — KHẮC PHỤC TRIỆT ĐỂ LỖI TOUCH / TAP TRÊN IOS SAFARI PWA (ADD TO HOME SCREEN)**.
-- **Trạng thái tổng thể**: `[x]` **Đã hoàn thành và kiểm chứng 100% qua 33/33 tests & flutter analyze 0 issues.**
+- **Giai đoạn hiện tại**: **GIAI ĐOẠN 15 — TẮT LỊCH SCHEDULE VÀ DỌN SẠCH WORKFLOW RUNS CŨ TRÊN GITHUB ACTIONS**.
+- **Trạng thái tổng thể**: `[~]` **Đang cập nhật `.github/workflows/auto_sync_destinations.yml`, đẩy lên GitHub và kiểm chứng xóa các run cũ.**
 
 ---
 
@@ -287,8 +287,14 @@
 
 ---
 
+### Giai Đoạn 15: Tắt Lịch Schedule & Dọn Sạch Workflow Runs Cũ Trên GitHub Actions (Phase 15)
+- [x] Task 15.1: Tắt khối `schedule` (`0 17 * * *`, `0 0 * * *`) trong `.github/workflows/auto_sync_destinations.yml`, giữ `workflow_dispatch` và giới hạn `push` theo path của chính file workflow.
+- [~] Task 15.2: Thêm quyền `actions: write` và bước `Cleanup Previous Workflow Runs` (`gh run delete` với `--limit 500`), đẩy lên `main` và kiểm chứng thực tế trên GitHub Actions API.
+
+---
+
 ## 4. Công Việc Đang Thực Hiện
-- Đã hoàn thành toàn diện Giai đoạn 14, chuẩn bị commit & push lên GitHub để người dùng nghiệm thu.
+- **Đang làm**: Push `.github/workflows/auto_sync_destinations.yml` lên `origin main` và kiểm chứng toàn bộ 81 run cũ của `Auto Enrich Trekking Destinations` được dọn sạch.
 
 ---
 

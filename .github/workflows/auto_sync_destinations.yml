@@ -1,11 +1,15 @@
 name: Auto Enrich Trekking Destinations
 
 on:
-  schedule:
-    # Tự động chạy định kỳ vào 00:00 mỗi ngày (17:00 UTC = 00:00 GMT+7 Giờ Việt Nam)
-    - cron: '0 17 * * *'
-    # Mốc dự phòng 00:00 UTC hàng ngày
-    - cron: '0 0 * * *'
+  # Đã tắt lịch schedule tự động hằng ngày để tránh sinh các workflow run thừa
+  # schedule:
+  #   - cron: '0 17 * * *'
+  #   - cron: '0 0 * * *'
+  # Chỉ kích hoạt tự động khi chính file workflow này thay đổi (để tự dọn run cũ khi cập nhật)
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/auto_sync_destinations.yml'
   workflow_dispatch:
     inputs:
       count:
@@ -22,6 +26,7 @@ jobs:
     name: Auto Enrich Seed Destinations
     runs-on: ubuntu-latest
     permissions:
+      actions: write
       contents: write
 
     steps:
@@ -29,6 +34,27 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Cleanup Previous Workflow Runs (Xóa tất cả run cũ)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Dang kiem tra va xoa tat ca cac ban chay cu cua auto_sync_destinations.yml..."
+          RUN_IDS=$(gh run list -R "${{ github.repository }}" --workflow "auto_sync_destinations.yml" --limit 500 --json databaseId --jq ".[] | select(.databaseId != ${{ github.run_id }}) | .databaseId")
+          DELETED=0
+          FAILED=0
+          for id in $RUN_IDS; do
+            if ERR=$(gh run delete "$id" -R "${{ github.repository }}" 2>&1); then
+              DELETED=$((DELETED + 1))
+            else
+              FAILED=$((FAILED + 1))
+              echo "Khong xoa duoc run $id: $ERR"
+            fi
+          done
+          echo "Da xoa $DELETED run cu (loi: $FAILED) cho auto_sync_destinations.yml!"
+          if [ "$FAILED" -gt 0 ]; then
+            exit 1
+          fi
 
       - name: Setup Python
         uses: actions/setup-python@v5
